@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const userMessage = userInput.value.trim();
     if (!userMessage) return;
 
-    appendMessage('user', userMessage);
+    appendMessage('latif', userMessage);
     conversationHistory.push({ role: 'user', text: userMessage });
     userInput.value = '';
     
@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     chatForm.querySelector('button').disabled = true;
 
     // Show temporary "Thinking..." message
-    const botMessageDiv = appendMessage('bot', 'Thinking...');
+    const botMessageDiv = appendMessage('your gemini assistant', 'Thinking...');
 
     try {
       const response = await fetch('/api/chat', {
@@ -49,10 +49,32 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   function appendMessage(sender, text) {
+    const wrapperDiv = document.createElement('div');
+    wrapperDiv.style.display = 'flex';
+    wrapperDiv.style.marginBottom = '10px';
+
     const messageDiv = document.createElement('div');
-    messageDiv.innerHTML = `<strong>${sender}:</strong> <span></span>`;
+    messageDiv.style.maxWidth = '70%';
+    messageDiv.style.padding = '10px 15px';
+    messageDiv.style.borderRadius = '20px';
+    messageDiv.style.fontFamily = 'sans-serif';
+
+    if (sender === 'latif') {
+      wrapperDiv.style.justifyContent = 'flex-end';
+      messageDiv.style.backgroundColor = '#007AFF';
+      messageDiv.style.color = 'white';
+      messageDiv.style.borderBottomRightRadius = '4px';
+    } else {
+      wrapperDiv.style.justifyContent = 'flex-start';
+      messageDiv.style.backgroundColor = '#34C759';
+      messageDiv.style.color = 'white';
+      messageDiv.style.borderBottomLeftRadius = '4px';
+    }
+
+    messageDiv.innerHTML = `<strong>${sender}:</strong> <br><span></span>`;
     messageDiv.querySelector('span').textContent = text;
-    chatBox.appendChild(messageDiv);
+    wrapperDiv.appendChild(messageDiv);
+    chatBox.appendChild(wrapperDiv);
     chatBox.scrollTop = chatBox.scrollHeight;
     return messageDiv;
   }
